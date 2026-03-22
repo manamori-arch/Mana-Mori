@@ -92,7 +92,16 @@ lib/
   connection-engine.ts
   questions.ts       # OpenAI + mock fallback
 docs/API_EXAMPLES.http
+docs/VERCEL.md
 ```
+
+## Deploy (Vercel)
+
+1. Create a **hosted PostgreSQL** database (e.g. [Neon](https://neon.tech/), [Supabase](https://supabase.com/)) — not the local Docker DB.
+2. Run **`npx drizzle-kit push`** once against production `DATABASE_URL` (from your machine; do not commit the URL).
+3. In [Vercel](https://vercel.com), import this GitHub repo and set **`DATABASE_URL`**, **`JWT_SECRET`** (16+ chars), and optional **`OPENAI_API_KEY`** / **`CRUSTDATA_API_KEY`**.
+
+Step-by-step: [`docs/VERCEL.md`](docs/VERCEL.md).
 
 ## GitHub / secrets
 

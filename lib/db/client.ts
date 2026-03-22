@@ -13,7 +13,12 @@ export function getDb(): Db {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env and start Postgres.");
   }
   if (!_db) {
-    _client = postgres(url, { max: 10 });
+    const onVercel = process.env.VERCEL === "1";
+    _client = postgres(url, {
+      max: onVercel ? 1 : 10,
+      connect_timeout: 15,
+      ...(onVercel ? { idle_timeout: 20 } : {}),
+    });
     _db = drizzle(_client, { schema });
   }
   return _db;

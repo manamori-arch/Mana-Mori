@@ -22,8 +22,13 @@ export async function POST(req: NextRequest) {
     return jsonError(400, "Invalid JSON body");
   }
 
+  const parsedTimeout = Number(process.env.CRUSTDATA_SOCIAL_TIMEOUT_MS);
+  const defaultTimeout = process.env.VERCEL === "1" ? 9_000 : 55_000;
   const timeoutMs = Math.min(
-    Math.max(Number(process.env.CRUSTDATA_SOCIAL_TIMEOUT_MS ?? 55000) || 55000, 5000),
+    Math.max(
+      Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : defaultTimeout,
+      5000,
+    ),
     120_000,
   );
   const ac = new AbortController();
