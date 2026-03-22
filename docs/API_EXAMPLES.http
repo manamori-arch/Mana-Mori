@@ -1,0 +1,142 @@
+### Convo Prep — example HTTP calls (VS Code REST Client / IntelliJ)
+@base = http://localhost:3000
+# After login/register, paste the Set-Cookie value for convo_session, or use the same browser session.
+
+### Register
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "you@example.com",
+  "password": "yourpassword"
+}
+
+### Login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "you@example.com",
+  "password": "yourpassword"
+}
+
+### Current user
+GET {{base}}/api/auth/me
+
+### Get profile
+GET {{base}}/api/profile
+
+### Update profile
+PUT {{base}}/api/profile
+Content-Type: application/json
+
+{
+  "interests": ["B2B SaaS", "climate", "angel investing"],
+  "background": "Former PM, now building tools for founders.",
+  "goals": "Explore an advisor relationship and learn how they hire PMs."
+}
+
+### Search speakers (Crustdata or mock) — canonical or rewrite path
+POST {{base}}/api/speaker/search
+Content-Type: application/json
+
+{
+  "name": "Jordan Lee",
+  "company": "Northwind Labs",
+  "title": "VP Product"
+}
+
+### Search speakers (rewrite path — same as /api/speaker/search)
+POST {{base}}/speaker/search
+Content-Type: application/json
+
+{
+  "name": "Jordan Lee",
+  "company": "Northwind Labs",
+  "title": "VP Product"
+}
+
+### Confirm speaker — paste a full candidate object from search response
+POST {{base}}/api/speaker/select
+Content-Type: application/json
+
+{
+  "candidate": {
+    "id": "mock-1",
+    "name": "Jordan Lee",
+    "headline": "VP Product at Northwind Labs",
+    "currentCompany": "Northwind Labs",
+    "currentTitle": "VP Product",
+    "location": "San Francisco Bay Area",
+    "linkedinUrl": "https://www.linkedin.com/in/example-profile",
+    "linkedinUrn": "mock-urn-1",
+    "summary": "Focused on zero-to-one products...",
+    "skills": ["Product Strategy", "Go-to-market"],
+    "employer": [],
+    "education": [],
+    "twitterHandle": "example_pm",
+    "recentTopics": ["hiring PMs", "AI copilots"],
+    "profilePictureUrl": null,
+    "raw": {}
+  }
+}
+
+### Confirm speaker (rewrite path)
+POST {{base}}/speaker/select
+Content-Type: application/json
+
+{
+  "candidate": {
+    "id": "mock-1",
+    "name": "Jordan Lee",
+    "headline": "VP Product at Northwind Labs",
+    "currentCompany": "Northwind Labs",
+    "currentTitle": "VP Product",
+    "location": "San Francisco Bay Area",
+    "linkedinUrl": "https://www.linkedin.com/in/example-profile",
+    "linkedinUrn": "mock-urn-1",
+    "summary": "Focused on zero-to-one products...",
+    "skills": ["Product Strategy", "Go-to-market"],
+    "employer": [],
+    "education": [],
+    "twitterHandle": "example_pm",
+    "recentTopics": ["hiring PMs", "AI copilots"],
+    "profilePictureUrl": null,
+    "raw": {}
+  }
+}
+
+### Enrich speaker with recent public post snippets (Crustdata; can be slow)
+POST {{base}}/api/speaker/enrich
+Content-Type: application/json
+
+{
+  "linkedinUrl": "https://www.linkedin.com/in/example-profile"
+}
+
+### Enrich (rewrite path)
+POST {{base}}/speaker/enrich
+Content-Type: application/json
+
+{
+  "linkedinUrl": "https://www.linkedin.com/in/example-profile"
+}
+
+### Generate questions — use speakerId returned from select
+POST {{base}}/api/generate-questions
+Content-Type: application/json
+
+{
+  "speakerId": "00000000-0000-4000-8000-000000000000"
+}
+
+### Generate questions (rewrite path)
+POST {{base}}/generate-questions
+Content-Type: application/json
+
+{
+  "speakerId": "00000000-0000-4000-8000-000000000000"
+}
+
+### Logout
+POST {{base}}/api/auth/logout

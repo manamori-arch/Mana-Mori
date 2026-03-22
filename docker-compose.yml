@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: convo
+      POSTGRES_PASSWORD: convo
+      POSTGRES_DB: convo_prep
+    ports:
+      - "5432:5432"
+    volumes:
+      - convo_pg:/var/lib/postgresql/data
+
+volumes:
+  convo_pg:

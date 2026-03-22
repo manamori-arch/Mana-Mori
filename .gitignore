@@ -1,0 +1,32 @@
+# Dependencies & build
+node_modules
+.next
+out
+dist
+build
+*.tsbuildinfo
+
+# Secrets & local env (never commit real keys)
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Test / coverage
+coverage
+.turbo
+.vercel
+
+# Drizzle local artifacts (optional)
+*.db
+*.sqlite
